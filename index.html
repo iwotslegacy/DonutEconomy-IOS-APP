@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171b20">
+<meta name="description" content="DonutEconomy — Block SMP Simulator">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DonutEconomy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>DonutEconomy — SMP Simulator</title>
+<style>
+:root{--bg:#171b20;--panel:#252b32;--panel2:#303943;--line:#46515d;--gold:#f3c84b;--green:#62d477;--red:#ff6b6b;--blue:#68b8ff;--muted:#aab4bf;--pixel:4px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:linear-gradient(180deg,#1b2229,#111519);color:#f3f5f7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{padding:12px 12px 92px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.game{max-width:760px;margin:auto}
+.top{background:#20272e;border:2px solid #596572;box-shadow:0 5px 0 #0c1013;padding:12px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border:3px solid #f7d76d;background:#9d5d35;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 -6px #704022;border-radius:5px}.brand h1{font-size:17px;line-height:1.05;margin:0;letter-spacing:.5px}.brand small{color:#aeb9c3;font-size:10px;letter-spacing:1.5px}
+.wallet{text-align:right;font-weight:900;color:var(--gold);font-size:17px;white-space:nowrap}.wallet small{display:block;color:var(--muted);font-size:10px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#222a31;border:2px solid #3e4a55;border-bottom-width:4px;border-radius:6px;padding:9px;text-align:center}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.notice{background:#25372b;border:1px solid #477b51;padding:9px 11px;border-radius:5px;color:#c9f4cf;font-size:12px;margin:10px 0}
+.screen{background:#20272e;border:2px solid #4a5662;border-bottom-width:5px;border-radius:7px;padding:13px;min-height:420px}
+.screen-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}.screen-head h2{margin:0;font-size:19px}.sub{color:var(--muted);font-size:11px;margin-top:3px}
+.tag{background:#3a434c;border:1px solid #5a6672;border-radius:4px;padding:4px 7px;font-size:10px;color:#dce3e9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{background:linear-gradient(#343e48,#2a323a);border:2px solid #53616e;border-bottom:4px solid #151a1e;border-radius:5px;padding:11px;text-align:left;min-height:106px;display:flex;flex-direction:column;gap:5px}.tile:active,.action:active,.nav button:active{transform:translateY(2px);filter:brightness(1.15)}.tile .emoji{font-size:26px}.tile b{font-size:13px}.tile small{color:#b8c2cb;font-size:10px;line-height:1.3}
+.action{background:#547e45;border:2px solid #83b76a;border-bottom:4px solid #294b27;border-radius:5px;padding:9px 12px;font-weight:800;font-size:12px}.action.gold{background:#98752a;border-color:#e4c45d;border-bottom-color:#574318}.action.blue{background:#315f8b;border-color:#6ba9dd;border-bottom-color:#183652}.action.red{background:#8b3c3c;border-color:#d36b6b;border-bottom-color:#4b2020}.action.gray{background:#46515d;border-color:#71808e;border-bottom-color:#252c32}.action:disabled{opacity:.4;filter:grayscale(1);cursor:not-allowed}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#29323a;border:1px solid #46535f;padding:9px;border-radius:4px;margin:7px 0}.item{display:flex;align-items:center;gap:9px;min-width:0}.item .emoji{font-size:24px}.item b{font-size:12px;display:block}.item small{font-size:10px;color:var(--muted)}.price{color:var(--gold);font-size:12px;font-weight:900;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.tabs button{flex:0 0 auto;background:#303a44;border:1px solid #566471;border-bottom:3px solid #151a1e;border-radius:4px;padding:8px 10px;font-size:11px;font-weight:800}.tabs button.active{background:#876d2b;border-color:#e5c35c;color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#171d22;border-top:2px solid #46525d;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:10}.nav button{flex:1;max-width:125px;background:#29323a;border:1px solid #46535f;border-bottom:3px solid #111619;border-radius:5px;padding:7px 3px;font-size:10px;font-weight:800;color:#dce3e9}.nav button.active{background:#765e28;border-color:#e2bf52}.nav span{display:block;font-size:17px;margin-bottom:2px}
+.bar{height:9px;background:#11171b;border:1px solid #4b5863;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#65c96c,#c4e76a);width:0}
+.muted{color:var(--muted)}.green{color:var(--green)}.redtxt{color:var(--red)}.goldtxt{color:var(--gold)}
+.order{background:#29323a;border:1px solid #52606d;border-radius:5px;padding:10px;margin:8px 0}.order-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.order p{font-size:11px;color:#b9c3cc;margin:7px 0}.order .buttons{display:flex;gap:6px;flex-wrap:wrap}
+.log{background:#151b20;border:1px solid #3d4852;border-radius:5px;padding:8px;max-height:110px;overflow:auto;font-size:10px;color:#b9c4cd;line-height:1.6;margin-top:10px}
+.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal{width:min(420px,100%);background:#242c33;border:2px solid #697784;border-bottom:5px solid #11161a;border-radius:7px;padding:16px}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:#c1cbd3;line-height:1.5}.modal .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input{width:100%;background:#151b20;color:#fff;border:1px solid #65727e;border-radius:4px;padding:10px;font:inherit;margin:6px 0 10px}
+.footer{text-align:center;color:#74818d;font-size:10px;margin:14px 0}
+@media(min-width:600px){body{padding-top:20px}.screen{padding:18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:125px}}
+
+/* Mobile and tablet layout */
+html { -webkit-text-size-adjust: 100%; }
+body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+button, input, select { -webkit-tap-highlight-color: transparent; }
+button { min-height: 40px; }
+.nav { padding-left: max(5px, env(safe-area-inset-left)); padding-right: max(5px, env(safe-area-inset-right)); gap: 3px; }
+.nav button { min-width: 0; min-height: 50px; padding: 6px 2px; font-size: clamp(8px, 2.5vw, 10px); overflow-wrap: anywhere; }
+.nav span { font-size: clamp(15px, 4vw, 18px); }
+.rowline, .order-top { min-width: 0; }
+.rowline > * { min-width: 0; }
+.item { flex: 1 1 auto; }
+.price { flex: 0 0 auto; }
+.screen { overflow-wrap: anywhere; }
+.modalback { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); overflow-y: auto; }
+.modal { max-height: 90dvh; overflow-y: auto; }
+.modal .actions { align-items: stretch; }
+.modal .actions button { flex: 1 1 auto; }
+input, select { font-size: 16px !important; min-height: 44px; }
+@media (max-width: 520px) {
+ body { padding: 8px 8px calc(76px + env(safe-area-inset-bottom)); }
+ .top { align-items: center; padding: 9px; gap: 6px; }
+ .brand { gap: 7px; min-width: 0; }
+ .logo { width: 36px; height: 36px; font-size: 21px; flex: 0 0 auto; }
+ .brand h1 { font-size: clamp(13px, 4vw, 16px); }
+ .brand small { font-size: 8px; letter-spacing: 1px; }
+ .wallet { font-size: clamp(13px, 4vw, 16px); }
+ .stats { gap: 5px; margin: 9px 0; }
+ .stat { padding: 7px 3px; }
+ .stat b { font-size: 15px; }
+ .stat span { font-size: 8px; letter-spacing: .5px; }
+ .notice { font-size: 11px; padding: 8px; }
+ .screen { padding: 10px; min-height: 360px; }
+ .screen-head { align-items: flex-start; }
+ .screen-head h2 { font-size: 17px; }
+ .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+ .tile { min-height: 98px; padding: 9px; }
+ .tile .emoji { font-size: 23px; }
+ .rowline { padding: 7px; gap: 6px; }
+ .rowline .action { padding: 7px 8px; font-size: 10px; }
+ .nav { justify-content: space-around; }
+ .nav button { flex: 1 1 0; border-radius: 4px; }
+ .nav span { margin-bottom: 1px; }
+ .footer { margin-bottom: 4px; }
+}
+@media (max-width: 360px) {
+ .nav { gap: 2px; }
+ .nav button { font-size: 8px; padding-left: 1px; padding-right: 1px; }
+ .screen-head .tag { font-size: 8px; }
+ .grid { gap: 6px; }
+ .tile small { font-size: 9px; }
+ .rowline { flex-wrap: wrap; }
+ .rowline > .price { margin-left: auto; }
+}
+@media (min-width: 521px) and (max-width: 900px) {
+ .game { max-width: 760px; }
+ .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+</style>
+</head>
+<body>
+<div class="game">
+<header class="top">
+ <div class="brand"><div class="logo">🍩</div><div><h1>DONUT<span style="color:#f3c84b">ECONOMY</span></h1><small>BLOCK SMP SIMULATOR</small></div></div>
+ <div class="wallet"><span id="money">$1,000</span><small>YOUR BALANCE</small></div>
+</header>
+<div class="stats">
+ <div class="stat"><b id="shards">0</b><span>✦ Shards</span></div>
+ <div class="stat"><b id="level">1</b><span>Prestige level</span></div>
+ <div class="stat"><b id="online">128</b><span>Players online</span></div>
+</div>
+<div class="notice" id="notice">Welcome to DonutEconomy! Build your fortune, trade with the server and climb the leaderboard.</div>
+<main class="screen" id="screen"></main>
+<div class="footer">DonutEconomy is a fan-made menu-based simulator. No real money or real gambling.</div>
+</div>
+<nav class="nav">
+ <button data-page="home" class="active"><span>🏠</span>Home</button>
+ <button data-page="market"><span>📈</span>Market</button>
+ <button data-page="farms"><span>🌾</span>Farms</button>
+ <button data-page="shards"><span>✦</span>Shardshop</button>
+ <button data-page="orders"><span>📦</span>Orders</button>
+ <button data-page="more"><span>🎰</span>More</button>
+</nav>
+<div class="modalback" id="modalback"><div class="modal" id="modal"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.floor(n).toLocaleString('en-US');
+const items={
+ wheat:{name:'Wheat',emoji:'🌾',base:8}, carrot:{name:'Carrot',emoji:'🥕',base:11},
+ potato:{name:'Potato',emoji:'🥔',base:10}, sugar:{name:'Sugar cane',emoji:'🎋',base:15},
+ bone:{name:'Bones',emoji:'🦴',base:22}, string:{name:'String',emoji:'🧵',base:28},
+ gunpowder:{name:'Gunpowder',emoji:'💥',base:45}, iron:{name:'Iron ingot',emoji:'🔩',base:65},
+ diamond:{name:'Diamond',emoji:'💎',base:180}, emerald:{name:'Emerald',emoji:'🟩',base:125},
+ netherite:{name:'Netherite scrap',emoji:'⬛',base:520}, spawner:{name:'Skeleton spawner',emoji:'💀',base:2400}
+};
+const state={money:1000,shards:0,level:1,inv:{wheat:0,carrot:0,potato:0,sugar:0,bone:0,string:0,gunpowder:0,iron:0,diamond:0,emerald:0,netherite:0,spawner:0},farms:{wheat:0,carrot:0,potato:0,sugar:0},prices:{},orders:[],listings:[],logs:[],online:128,last:Date.now(),page:'home',marketTick:0};
+const save=()=>localStorage.setItem('donutEconomySave',JSON.stringify(state));
+try{const s=JSON.parse(localStorage.getItem('donutEconomySave'));if(s)Object.assign(state,s)}catch(e){}
+function log(msg){state.logs.unshift('› '+msg);state.logs=state.logs.slice(0,12)}
+function note(msg){$('notice').textContent=msg}
+function updateTop(){$('money').textContent=fmt(state.money);$('shards').textContent=state.shards;$('level').textContent=state.level;$('online').textContent=state.online}
+function price(k){return Math.max(1,Math.round((state.prices[k]||items[k].base)))}
+function changeMoney(n){state.money=Math.max(0,state.money+n);updateTop();save()}
+function addItem(k,n){state.inv[k]=(state.inv[k]||0)+n;save()}
+function spend(n){if(state.money<n){note('Not enough money for that!');return false}state.money-=n;updateTop();return true}
+function switchPage(p){state.page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();save()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+function modal(title,body,buttons){$('modal').innerHTML=`<h3>${title}</h3>${body}<div class="actions">${buttons}</div>`;$('modalback').style.display='flex'}
+function closeModal(){$('modalback').style.display='none'}
+$('modalback').addEventListener('click',e=>{if(e.target===$('modalback'))closeModal()});
+function btn(text,fn,cls='action'){return `<button class="${cls}" onclick="${fn}">${text}</button>`}
+function tile(emoji,title,desc,fn){return `<button class="tile" onclick="${fn}"><span class="emoji">${emoji}</span><b>${title}</b><small>${desc}</small></button>`}
+function row(k,extra=''){let it=items[k];return `<div class="rowline"><div class="item"><span class="emoji">${it.emoji}</span><div><b>${it.name}</b><small>Owned: ${(state.inv[k]||0).toLocaleString()} ${extra}</small></div></div><span class="price">${fmt(price(k))}/ea</span></div>`}
+function home(){let worth=Object.keys(items).reduce((a,k)=>a+(state.inv[k]||0)*price(k),state.money);return `<div class="screen-head"><div><h2>🏰 Server Menu</h2><div class="sub">Welcome back, Islander. Make your mark.</div></div><span class="tag">SEASON 01</span></div><div class="grid">
+${tile('🛒','Auction House','Buy and sell items with AI players.','switchPage("market")')}
+${tile('🌾','Farm Islands','Grow crops and collect resources.','switchPage("farms")')}
+${tile('✦','Shard Mine','Pay $50 to mine for a shard.','switchPage("shards")')}
+${tile('📦','Player Orders','Fill buy orders or post your own.','switchPage("orders")')}
+${tile('🎰','Casino','Coinflip, slots and dice.','switchPage("more")')}
+${tile('📊','Profile & Stats','Your net worth and inventory.','profile()')}
+</div><div class="rowline" style="margin-top:12px"><div><b>Estimated net worth</b><small class="muted">Cash + inventory at current market prices</small></div><strong class="goldtxt">${fmt(worth)}</strong></div><div class="log"><b>SERVER CHAT</b><br>${state.logs.slice(0,5).join('<br>')||'› Welcome to the server!'}</div>`}
+function profile(){let count=Object.values(state.inv).reduce((a,b)=>a+b,0);modal('👤 Your Profile',`<p><b>DonutMember_${state.level}</b><br>Prestige: ${state.level}<br>Items owned: ${count}<br>Shards: ${state.shards}<br>Balance: ${fmt(state.money)}<br>Online status: Connected</p><p class="muted">Tip: farms produce resources over time, even while you are away.</p>`,`${btn('Close','closeModal()','action gray')}${btn('Prestige ( $100k )','prestige()','action gold')}`)}
+function market(){let keys=Object.keys(items).filter(k=>k!=='spawner');return `<div class="screen-head"><div><h2>📈 Auction House</h2><div class="sub">AI players are trading around the clock.</div></div><span class="tag">LIVE MARKET</span></div><div class="notice">Prices shift as AI traders buy and sell. Check back for a better deal.</div><div class="tabs"><button class="active">All items</button><button onclick="note('AI traders update prices every few seconds.')">AI activity</button></div>${keys.map(k=>`<div class="rowline"><div class="item"><span class="emoji">${items[k].emoji}</span><div><b>${items[k].name}</b><small>Market price · You own ${state.inv[k]||0}</small></div></div><div style="text-align:right"><div class="price">${fmt(price(k))}</div><div style="display:flex;gap:4px;margin-top:5px">${btn('Buy','buyItem("'+k+'")','action blue')}${btn('Sell 1','sellItem("'+k+'",1)','action')}</div></div></div>`).join('')}<div class="log">${state.logs.slice(0,5).join('<br>')}</div>`}
+function buyItem(k){let p=price(k);if(spend(p)){addItem(k,1);log('You bought 1 '+items[k].name+' for '+fmt(p)+'.');note('Purchase complete!');render()}}
+function sellItem(k,n){n=Math.min(n,state.inv[k]||0);if(!n){note('You do not have any to sell.');return}let p=price(k)*n;state.inv[k]-=n;changeMoney(p);log('You sold '+n+' '+items[k].name+' for '+fmt(p)+'.');note('Sold to the server market for '+fmt(p)+'.');render()}
+function farms(){let names={wheat:'Wheat Farm',carrot:'Carrot Farm',potato:'Potato Farm',sugar:'Sugar Cane Farm'};return `<div class="screen-head"><div><h2>🌾 Farm Islands</h2><div class="sub">Buy farms to generate items automatically.</div></div><span class="tag">AFK INCOME</span></div><div class="notice">Your farms produce every 15 seconds while the game is open. Upgrade your setup!</div>${Object.keys(names).map(k=>`<div class="order"><div class="order-top"><div class="item"><span class="emoji">${items[k].emoji}</span><div><b>${names[k]}</b><small>Level ${state.farms[k]} · Produces ${Math.max(1,state.farms[k])} ${items[k].name.toLowerCase()} / 15 sec</small></div></div><b class="price">${fmt(250*(state.farms[k]+1))}</b></div><div class="buttons">${btn('Upgrade farm','upgradeFarm("'+k+'")','action blue')}${btn('Collect','collectFarm("'+k+'")','action')}</div></div>`).join('')}<p class="muted" style="font-size:11px">Farm production is stored automatically in your inventory.</p>`}
+function upgradeFarm(k){let cost=250*(state.farms[k]+1);if(spend(cost)){state.farms[k]++;log('Upgraded '+items[k].name+' farm to level '+state.farms[k]+'.');note('Farm upgraded!');render()}}
+function collectFarm(k){note('Your farm stock is already added to your inventory automatically.');}
+function mineShard(){if(!spend(50))return;let roll=Math.random();if(roll<.72){state.shards++;note('✦ You mined a shard! +1 shard.');log('You mined a shard.')}else if(roll<.94){let bonus=1+Math.floor(Math.random()*2);state.shards+=bonus;note('✦ Lucky vein! You found '+bonus+' shards.');log('Lucky shard vein: '+bonus+' shards!')}else{let bonus=100+Math.floor(Math.random()*251);changeMoney(bonus);note('You found a hidden coin pouch worth '+fmt(bonus)+'!');log('Found a coin pouch in the shard mine.')}updateTop();save();render()}
+function shards(){let stock=[['spawner','💀','Skeleton Spawner',18],['netherite','⚫','Netherite Scrap',4],['diamond','💎','Diamond Bundle (x5)',3],['emerald','🟩','Emerald Bundle (x10)',2],['iron','🔩','Iron Bundle (x32)',1]];return `<div class="screen-head"><div><h2>✦ Shard Mine & Shop</h2><div class="sub">Mine shards, then exchange them for rare loot.</div></div><span class="tag">✦ ${state.shards} SHARDS</span></div><div class="order" style="text-align:center"><div style="font-size:45px">⛏️</div><h3 style="margin:5px">Shard Mining</h3><p>Pay <b class="goldtxt">$50</b> for one mining attempt. Usually you find a shard, but lucky miners can find bonus shards or a coin pouch.</p>${btn('⛏️ Mine for $50','mineShard()','action gold')}</div><h3 style="font-size:14px">Shardshop</h3>${stock.map(([k,e,n,c])=>`<div class="rowline"><div class="item"><span class="emoji">${e}</span><div><b>${n}</b><small>Cost: ${c} shard${c>1?'s':''}</small></div></div>${btn('Purchase','buyShardItem("'+k+'",'+c+')','action blue')}</div>`).join('')}<p class="muted" style="font-size:10px">Shardshop stock is always available in this simulator.</p>`}
+function buyShardItem(k,c){if(state.shards<c){note('You need more shards!');return}state.shards-=c;if(k==='diamond')addItem('diamond',5);else if(k==='emerald')addItem('emerald',10);else if(k==='iron')addItem('iron',32);else addItem(k,1);updateTop();log('Bought '+items[k].name+' from the Shardshop.');note('Shardshop purchase successful!');render()}
+function createOrder(){let opts=Object.keys(items).filter(k=>k!=='spawner').map(k=>`<option value="${k}">${items[k].name}</option>`).join('');modal('📦 Create a Buy Order',`<p>Set an order. AI players may fill it over time.</p><label>Item</label><select id="orderItem" style="width:100%;padding:9px;background:#151b20;color:white"><option value="wheat">Wheat</option>${opts}</select><label>Quantity</label><input id="orderQty" type="number" min="1" max="100" value="5"><label>Price per item ($)</label><input id="orderPrice" type="number" min="1" value="20">`,`${btn('Create order','submitOrder()','action gold')}${btn('Cancel','closeModal()','action gray')}`)}
+function submitOrder(){let k=$('orderItem').value,q=Math.max(1,Math.min(100,parseInt($('orderQty').value)||1)),p=Math.max(1,parseInt($('orderPrice').value)||1),total=q*p;if(!spend(total)){return}state.orders.unshift({id:Date.now(),k,q,remaining:q,p,owner:'You'});log('You posted a buy order for '+q+' '+items[k].name+'.');closeModal();note('Your buy order is live!');save();render()}
+function refreshOrders(){state.orders=state.orders.filter(o=>o.owner==='You');generateOrders(5);note('Order board refreshed. New AI orders have arrived.');render()}
+function generateOrders(n){let keys=Object.keys(items).filter(k=>k!=='spawner');for(let i=0;i<n;i++){let k=keys[Math.floor(Math.random()*keys.length)],q=2+Math.floor(Math.random()*18),p=Math.round(price(k)*(1.05+Math.random()*.5));state.orders.push({id:Math.random().toString(36).slice(2),k,q,remaining:q,p,owner:['BlockBoi','CraftyCreeper','EmeraldKing','AFKfarmer','NoobSlayer'][Math.floor(Math.random()*5)]})}}
+function fillOrder(id){let o=state.orders.find(x=>String(x.id)===String(id));if(!o)return;let have=state.inv[o.k]||0;if(!have){note('You need '+items[o.k].name+' in your inventory to fill this order.');return}let n=Math.min(have,o.remaining),earn=n*o.p;state.inv[o.k]-=n;o.remaining-=n;changeMoney(earn);if(o.remaining<=0)state.orders=state.orders.filter(x=>x!==o);log('Filled '+n+'x '+items[o.k].name+' order for '+fmt(earn)+'.');note('Order filled!');render()}
+function orders(){if(!state.orders.length)generateOrders(6);return `<div class="screen-head"><div><h2>📦 Player Orders</h2><div class="sub">Buy orders from AI players and the community.</div></div><span class="tag">${state.orders.length} LISTED</span></div><div class="buttons" style="display:flex;gap:7px;margin-bottom:10px">${btn('＋ Create buy order','createOrder()','action gold')}${btn('↻ Refresh orders','refreshOrders()','action gray')}</div><div class="notice">Fill an order using items in your inventory and get paid instantly. AI traders will also fill your orders.</div>${state.orders.map(o=>`<div class="order"><div class="order-top"><div class="item"><span class="emoji">${items[o.k].emoji}</span><div><b>${items[o.k].name} × ${o.remaining}</b><small>Buyer: ${o.owner} · ${o.owner==='You'?'Your order':'AI player'}</small></div></div><div class="price">${fmt(o.p)} each</div></div><p>Total value: <b class="goldtxt">${fmt(o.p*o.remaining)}</b> · You have: ${state.inv[o.k]||0}</p>${o.owner==='You'?`<div class="tag">Waiting for AI sellers</div>`:btn('Fill order','fillOrder("'+o.id+'")','action')}</div>`).join('')}`}
+function more(){return `<div class="screen-head"><div><h2>🎰 Casino & Side Hustles</h2><div class="sub">Risk your in-game coins for a chance to win big.</div></div><span class="tag">FOR FUN</span></div><div class="notice">All casino games use simulated coins only. No real-money gambling.</div><div class="grid">${tile('🪙','Coinflip','Choose heads or tails. 2× payout.','coinflip()')}${tile('🎰','Slot Machine','Spin for a jackpot. Costs $100.','slots()')}${tile('🎲','Dice Duel','Roll 1–6. Roll a 6 to win 5×.','dice()')}${tile('🧑‍🌾','Quick Work','Complete a small server job for cash.','quickWork()')}${tile('📋','Sell Inventory','Sell all common items at market price.','sellAll()')}${tile('🏆','Prestige','Reset your cash for a permanent level.','prestige()')}</div><div class="log"><b>RECENT ACTIVITY</b><br>${state.logs.slice(0,7).join('<br>')||'No recent activity.'}</div>`}
+function coinflip(){modal('🪙 Coinflip',`<p>Choose a side and wager some coins. Win pays 2× your wager.</p><input id="wager" type="number" min="10" value="100">`,`${btn('Heads','playCoin("heads")','action gold')}${btn('Tails','playCoin("tails")','action blue')}${btn('Cancel','closeModal()','action gray')}`)}
+function playCoin(side){let w=Math.max(10,parseInt($('wager').value)||10);if(!spend(w))return;let result=Math.random()<.5?'heads':'tails';if(result===side){changeMoney(w*2);note('You won the coinflip! Net profit: '+fmt(w));log('Won coinflip: '+result+'.')}else{note('Coinflip landed '+result+'. Better luck next time!');log('Lost coinflip: landed '+result+'.')}closeModal();render()}
+function slots(){if(!spend(100))return;let a=['🍒','🍋','💎','🍩','⭐'],r=[0,0,0].map(()=>a[Math.floor(Math.random()*a.length)]),win=r[0]===r[1]&&r[1]===r[2]? (r[0]==='💎'?1500:600):r[0]===r[1]||r[1]===r[2]||r[0]===r[2]?150:0;if(win)changeMoney(win);modal('🎰 Slot Machine',`<p style="font-size:40px;text-align:center">${r.join('　')}</p><p style="text-align:center">${win?'You won '+fmt(win)+'!': 'No match this time. Try again!'}</p>`,btn('Nice!','closeModal()','action gold'));log('Slot machine: '+r.join(' ')+' — '+(win?'won '+fmt(win):'no win')+'.')}
+function dice(){if(!spend(50))return;let n=1+Math.floor(Math.random()*6);if(n===6)changeMoney(250);modal('🎲 Dice Duel',`<p style="font-size:44px;text-align:center">⚄ ${n}</p><p style="text-align:center">${n===6?'SIX! You won $250.':'You rolled '+n+'. You needed a 6!'}</p>`,btn('Continue','closeModal()','action gold'));log('Dice duel: rolled '+n+'.')}
+function quickWork(){let jobs=[['Delivered a chest of supplies',90],['Cleared a dungeon',140],['Harvested a wheat field',75],['Defended the village',180],['Mined a diamond vein',220]];let j=jobs[Math.floor(Math.random()*jobs.length)];changeMoney(j[1]);log(j[0]+'. Earned '+fmt(j[1])+'.');note(j[0]+' — you earned '+fmt(j[1])+'!');render()}
+function sellAll(){let total=0;Object.keys(items).forEach(k=>{if(k!=='spawner'){total+=(state.inv[k]||0)*price(k);state.inv[k]=0}});if(!total){note('No sellable items in your inventory.');return}changeMoney(total);log('Sold your common inventory for '+fmt(total)+'.');note('Inventory sold for '+fmt(total)+'.');render()}
+function prestige(){if(state.money<100000){note('You need $100,000 cash to prestige.');return}modal('🏆 Prestige?',`<p>Prestige costs <b>$100,000</b> and resets your cash to $1,000. Your level increases permanently. Your inventory, farms and shards stay safe.</p>`,`${btn('Prestige now','doPrestige()','action gold')}${btn('Cancel','closeModal()','action gray')}`)}
+function doPrestige(){state.money=1000;state.level++;updateTop();log('Reached Prestige '+state.level+'!');note('Prestige complete. Welcome to level '+state.level+'.');closeModal();render()}
+function render(){updateTop();let pages={home,market,farms,shards,orders,more};$('screen').innerHTML=pages[state.page]();}
+function marketTick(){state.marketTick++;Object.keys(items).forEach(k=>{let drift=(Math.random()-.5)*.07;state.prices[k]=Math.max(items[k].base*.45,Math.min(items[k].base*2.5,price(k)*(1+drift)))});
+ // AI economy: bots occasionally buy/sell and fill player orders.
+ if(Math.random()<.6){let k=Object.keys(items).filter(x=>x!=='spawner')[Math.floor(Math.random()*11)],bot=['CraftyCreeper','EmeraldKing','AFKfarmer','BlockBoi'][Math.floor(Math.random()*4)];if(Math.random()<.5){let n=1+Math.floor(Math.random()*3);state.prices[k]*=1.015;log(bot+' bought '+n+' '+items[k].name+' on the market.')}else{state.prices[k]*=.985;log(bot+' listed '+items[k].name+' for sale.')}
+ }
+ state.orders.forEach(o=>{if(o.owner==='You'&&o.remaining>0&&Math.random()<.13){let n=Math.min(o.remaining,1+Math.floor(Math.random()*2));o.remaining-=n;let paid=n*o.p; // AI buyers pay into escrow already; award item to player
+ state.inv[o.k]=(state.inv[o.k]||0)+n;log('AI seller filled '+n+'x of your '+items[o.k].name+' order.');if(o.remaining<=0)log('Your buy order is complete!');}});
+ state.orders=state.orders.filter(o=>o.remaining>0);
+ Object.keys(state.farms).forEach(k=>{let lvl=state.farms[k];if(lvl>0)addItem(k,lvl)});
+ state.online=110+Math.floor(Math.random()*90);save();updateTop();if(state.page==='orders'||state.page==='market'||state.page==='farms')render();
+}
+function offlineProgress(){let now=Date.now(),secs=Math.min(86400,Math.floor((now-(state.last||now))/15000));if(secs>0){Object.keys(state.farms).forEach(k=>{state.inv[k]=(state.inv[k]||0)+secs*(state.farms[k]||0)});if(secs>0)log('Your farms produced resources while you were away.')}state.last=now;save()}
+offlineProgress();if(!state.orders.length)generateOrders(6);if(!state.logs.length)log('Server connected. Welcome to DonutEconomy!');render();setInterval(()=>{marketTick();state.last=Date.now()},15000);
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline mode unavailable:', err));
+  });
+}
+</script>
+</body>
+</html>

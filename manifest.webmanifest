@@ -1,0 +1,14 @@
+{
+  "name": "DonutEconomy — Block SMP Simulator",
+  "short_name": "DonutEconomy",
+  "description": "A fan-made block SMP economy simulator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171b20",
+  "theme_color": "#171b20",
+  "icons": [
+    {"src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
